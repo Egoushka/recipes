@@ -72,3 +72,4 @@ MIT. See [LICENSE](LICENSE).
 
 <sub>Made by [Yehor Hrabovskyi](https://hrabovskyi.online) · [MIT licence](LICENSE).</sub>
 <!-- readme:footer:end -->
+<!-- preview proof -->
