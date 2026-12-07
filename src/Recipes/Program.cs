@@ -46,3 +46,4 @@ app.MapShell(token);
 app.Run();
 
 public partial class Program;
+// preview proof (homelab E9/E10), not for merge
