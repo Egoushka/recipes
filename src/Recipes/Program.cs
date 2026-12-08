@@ -1,9 +1,23 @@
 using Microsoft.Extensions.Caching.Memory;
+using Recipes.Diagnostics;
 using Recipes.Mcp;
 using Recipes.Search;
 using Recipes.Shell;
 using Recipes.Storage;
 using Switchknife.McpGuard;
+
+if (args is ["doctor"])
+{
+    var (report, exitCode) = Doctor.Run(Doctor.FromEnvironment(), Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
+    Console.Out.Write(report);
+    return exitCode;
+}
+
+if (args is ["--version"])
+{
+    Console.Out.WriteLine($"recipes {Doctor.Build().Version}");
+    return 0;
+}
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -44,5 +58,6 @@ app.MapMcp("/mcp").RequireMcpGuard(token);
 app.MapShell(token);
 
 app.Run();
+return 0;
 
 public partial class Program;
