@@ -2,8 +2,8 @@
 # JIT build on the ASP.NET chiseled image (no shell, non-root). Native AOT is not used in v0.1: see
 # docs/specs/2026-11-01-journal-v0.1.md, decision 3.
 
-ARG DOTNET_SDK_IMAGE=mcr.microsoft.com/dotnet/sdk:10.0-noble
-ARG DOTNET_ASPNET_IMAGE=mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled
+ARG DOTNET_SDK_IMAGE=mcr.microsoft.com/dotnet/sdk:11.0-resolute
+ARG DOTNET_ASPNET_IMAGE=mcr.microsoft.com/dotnet/aspnet:11.0-resolute-chiseled
 
 FROM ${DOTNET_SDK_IMAGE} AS build
 WORKDIR /src
