@@ -102,7 +102,7 @@ If something does not work, run `docker run --rm ghcr.io/egoushka/recipes:latest
 
 One ASP.NET Core process, one SQLite file. Storage, validation and search live in `src/Recipes/{Storage,Domain,Search}`; the MCP tools and the shell endpoints are thin callers of the same `JournalService`, so a save from the phone and from an assistant take the same path. The design, acceptance checks and decisions are in [the v0.1 spec](docs/specs/2026-11-01-journal-v0.1.md).
 
-Docs: [hrabovskyi.online/projects/recipes/docs/](https://hrabovskyi.online/projects/recipes/docs/).
+Guide: [docs/guide](docs/guide).
 
 Not here yet: import from a link, photos and voice, a cook log with ratings, Native AOT (see decision 3 in the spec).
 
