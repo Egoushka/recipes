@@ -36,7 +36,22 @@ flowchart LR
   svc -.->|optional| emb[Embedding endpoint]
 ```
 
+## Install
+
+The release is a container image for linux/amd64 and linux/arm64. Try it with a throwaway database:
+
+```bash
+docker run -d --name recipes --tmpfs /data:uid=1654 -p 8080:8080 ghcr.io/egoushka/recipes:latest
+curl -fsS http://localhost:8080/healthz   # {"status":"ok","entries":1}
+```
+
+For a database that survives, mount a volume at `/data` that uid 1654 can write, and set the settings in the table below. `docker run --rm ghcr.io/egoushka/recipes:latest --version` prints the version.
+
+If something does not work, run `docker run --rm ghcr.io/egoushka/recipes:latest doctor` (from a checkout: `dotnet run --project src/Recipes -- doctor`). It prints a markdown report of the version, platform, which settings are set (never their values) and a few checks, with secrets and private addresses removed, and sends nothing anywhere. Paste it into a bug report. It exits 1 when a check fails.
+
 ## Quick start
+
+From source:
 
 ```bash
 export Recipes__Token="$(openssl rand -hex 32)"   # Bearer token for /mcp, /shell and /stats

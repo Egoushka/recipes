@@ -11,7 +11,9 @@ COPY Directory.Build.props recipes.slnx ./
 COPY src/Recipes/Recipes.csproj src/Recipes/
 RUN dotnet restore src/Recipes/Recipes.csproj
 COPY src/Recipes/ src/Recipes/
-RUN dotnet publish src/Recipes/Recipes.csproj -c Release --no-restore -o /app/publish
+# The commit shows in `doctor`; it is empty for a build outside CI.
+ARG SOURCE_REVISION=
+RUN dotnet publish src/Recipes/Recipes.csproj -c Release --no-restore -p:SourceRevisionId=${SOURCE_REVISION} -o /app/publish
 
 FROM ${DOTNET_ASPNET_IMAGE} AS runtime
 WORKDIR /app

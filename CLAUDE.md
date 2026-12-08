@@ -17,3 +17,4 @@ A .NET 10 minimal API: a cooking journal of versioned entries with text and mean
 - Public repo: no hostnames, tokens, tailnet addresses or personal data. The seed is the generic gas-mark scale.
 - Every number added (a limit, a window, a constant) carries its reason in a comment or is marked a starting value.
 - Commits: Conventional Commits; squash-merge; release-please makes every feature a patch.
+- `recipes doctor` (`src/Recipes/Diagnostics`) prints names of settings and whether they are set, never values, and redacts the whole report. A new setting goes in `Doctor.Settings`; `DoctorTests` plants secrets and must keep passing. `.github/outsider.sh` installs the latest published image like a stranger and must exit 0 after each release.

@@ -7,7 +7,10 @@
     ".": {
       "release-type": "simple",
       "package-name": "recipes",
-      "changelog-path": "CHANGELOG.md"
+      "changelog-path": "CHANGELOG.md",
+      "extra-files": [
+        "src/Recipes/Recipes.csproj"
+      ]
     }
   }
 }
