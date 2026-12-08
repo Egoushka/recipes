@@ -1,0 +1,24 @@
+# README system (Egoushka/ci readme-kit): the banner, the promise line and the demo are drawn from this file.
+name = "recipes"
+promise = "A small cooking journal service: save recipes, techniques, your own variations and equipment settings, find them again by words or meaning, from a phone app or an AI assistant."
+kind = "tool"
+tags = ["C# / .NET 10", "MCP server", "SQLite", "HTTP API"]
+# Real lines: the seeded oven-dial entry (src/Recipes/Storage/seed/oven-dial.json) and the run kept in docs/demo.md.
+specimen = [
+  "Oven dial: marks 1-9 to degrees",
+  "| Mark | °C | Use |",
+  "| 3 | 170 | cakes, sponge |",
+  "| 4 | 180 | most baking, casseroles |",
+  "",
+  "$ mcp dial_convert '{\"celsius\":175}'",
+  "\"position\":3.5,\"set\":4,\"between\":[3,4]",
+]
+
+[demo]
+title = "the oven dial answers 175 °C and refuses 400 °C: one real run from docs/demo.md"
+transcript = "docs/demo.md"
+show = "4-14"
+cols = 62
+
+[quickstart]
+image = "mcr.microsoft.com/dotnet/sdk:10.0"

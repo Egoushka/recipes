@@ -1,24 +1,53 @@
-<!-- readme:header:start -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.svg">
+  <img alt="recipes: A small cooking journal service: save recipes, techniques, your own variations and equipment settings, find them again by words or meaning, from a phone app or an AI assistant." src=".github/readme/banner-light.svg" width="100%">
+</picture>
+
 <p>
-  <img alt="status: Active" src="https://img.shields.io/badge/status-Active-2ea44f">
   <a href="https://github.com/Egoushka/recipes/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Egoushka/recipes/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="last commit" src="https://img.shields.io/github/last-commit/Egoushka/recipes?label=last%20change">
+  <a href="https://github.com/Egoushka/recipes/pkgs/container/recipes"><img alt="Container image: ghcr.io/egoushka/recipes" src="https://img.shields.io/badge/image-ghcr.io-5f5a51"></a>
+  <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-5f5a51"></a>
 </p>
-<!-- readme:header:end -->
 
-# recipes
-
-> A small cooking journal service: save recipes, techniques, your own variations and equipment settings, find them again by words or meaning, from a phone app or an AI assistant.
+A small cooking journal service: save recipes, techniques, your own variations and equipment settings, find them again by words or meaning, from a phone app or an AI assistant.
 
 <!-- readme:status:start -->
 **Active**. I work on it this month.
 <!-- readme:status:end -->
 
-## Why
-
 I started cooking seriously and kept asking the same questions ("what is mark 5 on my oven dial, in degrees?") with nowhere to write my own variations. Recipe managers store recipes; I wanted a place for my own notes that an assistant can also read and write. This service keeps **entries** of four kinds: `recipe`, `technique`, `creation` (something I made up) and `config` (numbers for a tool, such as an oven dial). Each save adds a version; old versions stay readable.
 
 The first entry is the oven dial: marks 1-9 mapped to degrees Celsius, seeded with the generic gas-mark scale and flagged as not measured on my oven.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/demo-dark.svg">
+  <img alt="Terminal recording: the oven dial answers 175 °C and refuses 400 °C: one real run from docs/demo.md" src=".github/readme/demo-light.svg">
+</picture>
+
+<sub>One real run, kept in <a href="docs/demo.md">docs/demo.md</a>: the seeded oven dial answers 175 °C with a position between marks 3 and 4, and refuses 400 °C because it is outside the marked range.</sub>
+
+## Quickstart
+
+You need the .NET 10 SDK, `git` and `curl`. This clones the repository, starts the service on `localhost:5000` with a
+throwaway database and two random keys, and asks it for the oven dial over MCP (the way an assistant would).
+
+```bash
+git clone --depth 1 https://github.com/Egoushka/recipes && cd recipes
+export Recipes__Token="$(head -c 32 /dev/urandom | base64)"
+export Shell__ActionKey="$(head -c 32 /dev/urandom | base64)"
+export Shell__PublicUrl="http://localhost:5000"
+export Journal__Path="$PWD/recipes.db"
+export ASPNETCORE_URLS="http://localhost:5000"
+dotnet run --project src/Recipes > recipes.log 2>&1 &
+for i in $(seq 1 90); do curl -fs http://localhost:5000/healthz > /dev/null && break; sleep 2; done
+curl -fsS http://localhost:5000/healthz
+mcp() { curl -fsS -H "Authorization: Bearer $Recipes__Token" -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' http://localhost:5000/mcp -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"$1\",\"arguments\":$2}}" | grep '^data:'; }
+mcp dial_convert '{"celsius":175}'
+```
+
+The last line prints the MCP reply, whose text holds `position` 3.5, `set` 4 and `between` marks 3 and 4 (quotes inside
+it are written as `\u0022`). Stop the service with `kill %1`.
+The tests are `dotnet test recipes.slnx`; the image is built with `docker build -t recipes .`.
 
 ## What it does
 
@@ -36,6 +65,16 @@ flowchart LR
   svc -.->|optional| emb[Embedding endpoint]
 ```
 
+## What it does not do
+
+- It does not import a recipe from a link, take photos or voice, or keep a cook log with ratings yet. A cook you want
+  to keep is an entry of kind `creation` for now ([spec](docs/specs/2026-11-01-journal-v0.1.md), "Scope").
+- It has no accounts. One bearer token (`Recipes__Token`) guards `/mcp`, `/shell` and `/stats`; unset, they are closed.
+- It does not guess on the dial: a temperature outside the marked range is refused, not extrapolated.
+- It does not compute embeddings itself. Search by meaning needs an OpenAI-compatible endpoint you provide; without one,
+  every search answers from text and says so.
+- It is not a hosted service: you run the container or the .NET project, and the data is one SQLite file.
+
 ## Install
 
 The release is a container image for linux/amd64 and linux/arm64. Try it with a throwaway database:
@@ -49,20 +88,7 @@ For a database that survives, mount a volume at `/data` that uid 1654 can write,
 
 If something does not work, run `docker run --rm ghcr.io/egoushka/recipes:latest doctor` (from a checkout: `dotnet run --project src/Recipes -- doctor`). It prints a markdown report of the version, platform, which settings are set (never their values) and a few checks, with secrets and private addresses removed, and sends nothing anywhere. Paste it into a bug report. It exits 1 when a check fails.
 
-## Quick start
-
-From source:
-
-```bash
-export Recipes__Token="$(openssl rand -hex 32)"   # Bearer token for /mcp, /shell and /stats
-export Shell__ActionKey="$(openssl rand -hex 32)" # signs actions from the shell
-export Shell__PublicUrl="https://recipes.example.org"
-export Journal__Path="$PWD/recipes.db"
-dotnet run --project src/Recipes
-curl -fsS http://localhost:5000/healthz
-```
-
-Tests: `dotnet test recipes.slnx`. Image: `docker build -t recipes .`.
+## Configuration
 
 | Setting | Meaning |
 |---|---|
@@ -79,6 +105,14 @@ One ASP.NET Core process, one SQLite file. Storage, validation and search live i
 Docs: [hrabovskyi.online/projects/recipes/docs/](https://hrabovskyi.online/projects/recipes/docs/).
 
 Not here yet: import from a link, photos and voice, a cook log with ratings, Native AOT (see decision 3 in the spec).
+
+## Help and feedback
+
+- **Something broke or surprised you:** [open an issue](https://github.com/Egoushka/recipes/issues/new/choose). The bug
+  form asks for the output of `recipes doctor`, which names the settings that are set and never their values; read it
+  before you paste.
+- **A question or an idea:** [Discussions](https://github.com/Egoushka/recipes/discussions), or an issue.
+- **A security problem:** follow the [security policy](.github/SECURITY.md), not a public issue.
 
 ## Licence
 
