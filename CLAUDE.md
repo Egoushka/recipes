@@ -5,6 +5,8 @@ A .NET 10 minimal API: a cooking journal of versioned entries with text and mean
 ## Commands
 
 - Build and test: `dotnet build recipes.slnx -c Release` then `dotnet test recipes.slnx -c Release --no-build`
+
+Dev builds skip the Roslyn analyzers when `DOTNET_FAST_COMPILE=1` (the devbox `dotnet` shim sets it outside CI); `DOTNET_FAST_COMPILE=0 dotnet build` runs them locally. CI always runs them.
 - Format check (CI runs it): `dotnet format recipes.slnx --verify-no-changes`
 - In the Claude desktop sandbox `dotnet test` needs the sandbox off (vstest binds a local port), and `dotnet` lives in `$HOME/.dotnet`.
 
