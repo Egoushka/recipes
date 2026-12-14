@@ -2,7 +2,7 @@
 name = "recipes"
 promise = "A small cooking journal service: save recipes, techniques, your own variations and equipment settings, find them again by words or meaning, from a phone app or an AI assistant."
 kind = "tool"
-tags = ["C# / .NET 10", "MCP server", "SQLite", "HTTP API"]
+tags = ["C# / .NET 11", "MCP server", "SQLite", "HTTP API"]
 # Real lines: the seeded oven-dial entry (src/Recipes/Storage/seed/oven-dial.json) and the run kept in docs/demo.md.
 specimen = [
   "Oven dial: marks 1-9 to degrees",
@@ -21,4 +21,4 @@ show = "4-14"
 cols = 62
 
 [quickstart]
-image = "mcr.microsoft.com/dotnet/sdk:10.0"
+image = "mcr.microsoft.com/dotnet/sdk:11.0"
