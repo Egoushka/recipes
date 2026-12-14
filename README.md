@@ -28,7 +28,7 @@ The first entry is the oven dial: marks 1-9 mapped to degrees Celsius, seeded wi
 
 ## Quickstart
 
-You need the .NET 10 SDK, `git` and `curl`. This clones the repository, starts the service on `localhost:5000` with a
+You need the .NET 11 SDK, `git` and `curl`. This clones the repository, starts the service on `localhost:5000` with a
 throwaway database and two random keys, and asks it for the oven dial over MCP (the way an assistant would).
 
 ```bash
