@@ -8,6 +8,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <Version>0.1.0</Version> <!-- written by ws release -->
   </PropertyGroup>
 
   <!-- Dev builds skip the Roslyn analyzers (about 60% of compile CPU; source generators still run). Off in CI (CI=true) and when DOTNET_FAST_COMPILE is not 1:
