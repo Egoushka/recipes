@@ -2,7 +2,6 @@
 
   <PropertyGroup>
     <RootNamespace>Recipes</RootNamespace>
-    <Version>0.1.0</Version> <!-- x-release-please-version -->
     <InvariantGlobalization>true</InvariantGlobalization>
     <NoWarn>$(NoWarn);CA1707</NoWarn>
   </PropertyGroup>
