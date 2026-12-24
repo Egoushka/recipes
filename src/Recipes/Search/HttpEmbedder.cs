@@ -1,5 +1,6 @@
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Recipes.Search;
@@ -24,9 +25,19 @@ public sealed class HttpEmbedder : IEmbedder
 
     public async Task<float[]> EmbedAsync(string text, CancellationToken ct)
     {
-        using var response = await _http.PostAsJsonAsync(Url, new { model = Model, input = text }, ct);
-        response.EnsureSuccessStatusCode();
-        var body = await response.Content.ReadFromJsonAsync<EmbeddingsResponse>(ct);
+        EmbeddingsResponse? body;
+        try
+        {
+            using var response = await _http.PostAsJsonAsync(Url, new { model = Model, input = text }, ct);
+            response.EnsureSuccessStatusCode();
+            body = await response.Content.ReadFromJsonAsync<EmbeddingsResponse>(ct);
+        }
+        catch (Exception e) when (e is JsonException or NotSupportedException)
+        {
+            // Callers only treat HTTP, cancellation and InvalidOperationException as "the embedder failed".
+            throw new InvalidOperationException("The embeddings endpoint could not be called or did not answer with JSON embeddings.", e);
+        }
+
         return body?.Data is [{ Embedding: { Length: > 0 } v }, ..]
             ? v
             : throw new InvalidOperationException("The embeddings endpoint returned no vector.");
