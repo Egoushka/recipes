@@ -1,11 +1,11 @@
 ---
 title: "Phone shell"
-description: "Connect recipes to the approvals phone shell: manifest, screens, signed actions and what each does."
+description: "Connect recipes to a phone shell: manifest, screens, signed actions and what each does."
 order: 5
 section: "Guides"
 ---
 
-The [approvals](https://github.com/Egoushka/approvals) app is a phone shell that renders screens a service describes. recipes is one such service. You do not need the shell to use the MCP tools.
+A phone shell is an app that renders screens a service describes. recipes is one such service. The shell I use is not published. You do not need one to use the MCP tools.
 
 ## Connect
 

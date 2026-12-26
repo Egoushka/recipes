@@ -54,7 +54,7 @@ The tests are `dotnet test recipes.slnx`; the image is built with `docker build 
 - Finds entries by plain text (SQLite full-text search) and by meaning (embeddings from any OpenAI-compatible endpoint), and combines both ranks. With no embedding service it answers with text results and says so.
 - Converts degrees to a position on the oven dial by interpolating between the two nearest marks. It refuses temperatures outside the marked range instead of guessing.
 - Speaks MCP (Model Context Protocol, the way assistants call tools) at `/mcp`: `entry_search`, `entry_get`, `entry_save`, `dial_convert`, `journal_stats`.
-- Serves screens and actions for the [approvals](https://github.com/Egoushka/approvals) phone shell through its integration manifest at `/shell/manifest`.
+- Serves screens and actions to a phone shell (an app that reads its integration manifest at `/shell/manifest`; the one I use is not published). The MCP tools work without it.
 - Counts its own usefulness: `GET /stats` shows entries saved and lookups of older entries against a 14-day test (at least 10 entries and 2 lookups of an entry more than a day old; both numbers are starting values to calibrate).
 
 ```mermaid

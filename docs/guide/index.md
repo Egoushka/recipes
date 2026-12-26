@@ -5,7 +5,7 @@ order: 1
 section: "Get started"
 ---
 
-recipes is a small service that keeps a cooking journal: recipes, techniques, things you made up, and numbers for a tool such as an oven dial. You reach it from an AI assistant over MCP (Model Context Protocol, the way assistants call tools) or from the [approvals](https://github.com/Egoushka/approvals) phone shell.
+recipes is a small service that keeps a cooking journal: recipes, techniques, things you made up, and numbers for a tool such as an oven dial. You reach it from an AI assistant over MCP (Model Context Protocol, the way assistants call tools) or from a phone shell app that reads its manifest (the one I use is not published).
 
 ## Who it is for
 
