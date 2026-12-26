@@ -19,7 +19,7 @@ internal sealed class AppFactory : WebApplicationFactory<Program>
 
     public FakeTimeProvider Clock { get; } = new(new DateTimeOffset(2026, 10, 31, 18, 40, 3, TimeSpan.Zero));
 
-    public FakeEmbedder? Embedder { get; init; }
+    public IEmbedder? Embedder { get; init; }
 
     public JournalStore Store => Services.GetRequiredService<JournalStore>();
 
